@@ -6241,6 +6241,21 @@ Also confirmed with the owner (0.9.21 follow-up): merging common installed / rem
 
 **Verified** in the browser pane: the Word paragraphs read "Rev. B.  Dated 1998-09-08." and the printed list reads "Revision B. Dated 1998-09-08."; a reference without a date prints as before.
 
+## 101. Version 0.9.23 — Print Report and Word Summary Tables: Headings, Grouped Notes, Page Breaks, Level Lines
+
+**Request.** For the Print Report and the Word `wu-tables` / `wu-tables-pcm` tables: (1) "Analysis" instead of "Summary" in the headings; (2) row notes after each highest-level sibling with its descendants (the Aircraft Total goes with the first);
+(3) in Word, no "Keep with next" on the blank row before the second and later of those siblings; (4) in Word, solid lines where the table steps from a lower level back to a higher one, heavier for higher levels.
+
+**Finding.** Word already did (2) and (3) when the Aircraft Total was a section's only top-level item. With a second one (an inverter's AC output), `splitSectionGroups` grouped by top-level item, so the Aircraft Total's children shared one group.
+
+**Decisions (all as recommended).** The Aircraft Total always splits at its immediate children, other top-level items form their own groups, and a DC section fed by several TRUs is unchanged. The Print Report lists notes as full-width rows after each group, numbered in page order (a note used twice is listed twice under one number),
+repeats Installed / Removed labels at a new group, and avoids page breaks inside a group. Line widths by the level of the item stepped back up to: 3 pt (top), 2.25, 1.5, 1, then 0.75 pt. The heavy line precedes every new group. The Power Distribution Summary does not change.
+
+**Implementation.** `splitAnalysisGroups` (the new grouping, used by the Word summary and the Print Report; the Power Distribution Summary still uses `splitSectionGroups`). Print: `buildSectionRows` returns one `<tbody class="rpt-split">` per group with its notes; `buildAnnotationMap` and the end-of-report Notes list are gone.
+Word: `wxStepRule`, a `rule` option on `wxTc`, and `rule` per chunk in `assembleSplitTable`. Both build the AC and DC sections in page order so note numbers follow it.
+
+**Verified** in the browser pane with a project that has an AC inverter output behind a DC bus; the Print Report printed to PDF with Edge (groups kept whole, header repeated); a generated report opened in Word (headings, line widths, "Keep with next" off on the blank rows between groups). Both regression loops pass.
+
 ## Appendix A: Future Enhancements
 
 - Three-phase AC circuit support — see §74–§78 (TRU phase-mates, whole-group sharing, vertical report

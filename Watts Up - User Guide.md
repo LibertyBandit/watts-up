@@ -287,6 +287,17 @@ connects the program to that Word file (§7).
 **Print Report** builds a formatted report using the current Settings and opens the browser's print dialog, from which
 you can print or choose "Save as PDF".
 
+The tables are headed by voltage (for example **115 VAC Analysis** and **28 VDC Analysis**) and are arranged in groups, the same
+way as in the Word report (`wu-tables`):
+
+- The Aircraft Total splits at the items immediately under it: the first group is the total with the first of those items and
+  everything below it, and each following one starts a group. Another top-level item, such as an inverter's AC output or a TRU's
+  DC output, is a group of its own.
+- Each group is followed by its own row notes. Notes are numbered in the order they appear; a note used in two groups keeps its
+  number and is listed under both.
+- A solid line marks each step back up to a higher level, heavier the higher the level, and precedes each new group.
+- A page break falls between groups where possible; a group longer than a page continues on the next one.
+
 ### 6.4 Where the file dialogs open
 In Chrome and Edge, the Open, Export JSON, Word Report and Connect Existing dialogs all start in the folder of the **last file you opened or
 saved** in Watts Up, even after the browser has been closed and reopened. The first time (or if that folder is gone) they start in
@@ -355,7 +366,7 @@ To add one to your own document: in Word, insert a content control (Developer ta
 | `wu-flightphase` | Flight phase / scenario. |
 | `wu-interval` | Interval. |
 | `wu-references` | The numbered reference list (Document tab) of the Active Project. |
-| `wu-tables` | Load Analysis Summary tables (AC and DC) of the Active Project, with their notes. |
+| `wu-tables` | The Analysis tables (AC and DC) of the Active Project, grouped like the Print Report (§6.3), each group followed by its notes. |
 | `wu-pds` | Power Distribution Summary of the Active Project. |
 | `wu-lad-horizontal` | Load Analysis Detail, horizontal layout, of the Active Project. |
 | `wu-lad-vertical` | Load Analysis Detail, vertical layout, of the Active Project. |

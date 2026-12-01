@@ -9,6 +9,17 @@ Changes that matter to people using the program, newest first. Version numbers a
 The "Revision NN" numbers are the internal development history (see `watts-up-unified-requirements.md`);
 each release below lists the revisions it contains. How to publish a release is in `RELEASING.md`.
 
+## 0.9.23 — 2026-11-30 (testing build)
+
+Print Report, and the summary tables of the Word report (`wu-tables`, `wu-tables-pcm`).
+
+- The table headings read **Analysis** instead of Summary (for example "115 VAC Analysis").
+- The **Print Report** now lists each group's row notes right after the group (the Aircraft Total with its first item, then each following item with everything below it) instead of in one list at the end, and tries to break pages between groups.
+- Fixed: when a section had a second top-level item, such as an inverter's AC output, the items under the Aircraft Total were no longer split into groups in Word, so their notes all landed at the end and the blank rows between them kept "Keep with next" on.
+- Word: a solid line, heavier for a higher level, now marks each step back up to a higher level and precedes each new group.
+- Note numbers run in the order the notes appear, also when the DC section comes first.
+- The Power Distribution Summary is unchanged.
+
 ## 0.9.22 — 2026-11-16 (testing build)
 
 - A reference that has a date now shows it as "Dated <date>" in the References list, on screen, in print and in Word (for example "Rev. B.  Dated 1998-09-08."). A reference without a date is unchanged.
