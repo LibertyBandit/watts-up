@@ -1432,15 +1432,11 @@ the <strong>Word report</strong>, and they are saved with the project.</p>
 </tr>
 <tr>
 <td><strong>AC Summary — Columns to Include</strong></td>
-<td>For each group (Capacity, Existing Load, Installed (Removed), Net Change, New Load, Reserve) tick the units to show: A, VA, W, VAR, pf. The <strong>Select All</strong> row toggles a whole unit column.</td>
+<td>For each group (Capacity, Existing Load, Net Change, New Load, Reserve) tick the units to show: A, VA, W, VAR, pf. Installed and removed load values are shown in the units ticked for <strong>Net Change</strong>. The <strong>Select All</strong> row toggles a whole unit column.</td>
 </tr>
 <tr>
 <td><strong>DC Summary — Columns to Include</strong></td>
 <td>The same for DC: A and W.</td>
-</tr>
-<tr>
-<td><em>Installed (Removed) ticks</em></td>
-<td>No report now has an Installed (Removed) column group: installed and removed loads show under Net Change, in the units ticked for <strong>Net Change</strong>.</td>
 </tr>
 <tr>
 <td><strong>Show conversion input (IN) side with Net Change only</strong></td>
@@ -1767,7 +1763,6 @@ the items, values, row notes and references taken when you turn tracking on — 
           <tr class="po-colselect-row"><td style="width:145px;color:var(--text-secondary);padding:.22rem 0;vertical-align:middle;font-style:italic">Select All</td><td><label class="po-chk"><input type="checkbox" id="po-ac-col-a"> A</label><label class="po-chk"><input type="checkbox" id="po-ac-col-va"> VA</label><label class="po-chk"><input type="checkbox" id="po-ac-col-w"> W</label><label class="po-chk"><input type="checkbox" id="po-ac-col-var"> VAR</label><label class="po-chk"><input type="checkbox" id="po-ac-col-pf"> pf</label></td></tr>
           <tr><td style="width:145px;color:var(--text-secondary);padding:.22rem 0;vertical-align:middle">Capacity</td><td><label class="po-chk"><input type="checkbox" id="po-ac-cap-a"> A</label><label class="po-chk"><input type="checkbox" id="po-ac-cap-va"> VA</label><label class="po-chk"><input type="checkbox" id="po-ac-cap-w"> W</label><label class="po-chk"><input type="checkbox" id="po-ac-cap-var"> VAR</label><label class="po-chk"><input type="checkbox" id="po-ac-cap-pf"> pf</label></td></tr>
           <tr><td style="color:var(--text-secondary);padding:.22rem 0;vertical-align:middle">Existing Load</td><td><label class="po-chk"><input type="checkbox" id="po-ac-exload-a"> A</label><label class="po-chk"><input type="checkbox" id="po-ac-exload-va"> VA</label><label class="po-chk"><input type="checkbox" id="po-ac-exload-w"> W</label><label class="po-chk"><input type="checkbox" id="po-ac-exload-var"> VAR</label><label class="po-chk"><input type="checkbox" id="po-ac-exload-pf"> pf</label></td></tr>
-          <tr><td style="color:var(--text-secondary);padding:.22rem 0;vertical-align:middle">Installed (Removed)</td><td><label class="po-chk"><input type="checkbox" id="po-ac-added-a"> A</label><label class="po-chk"><input type="checkbox" id="po-ac-added-va"> VA</label><label class="po-chk"><input type="checkbox" id="po-ac-added-w"> W</label><label class="po-chk"><input type="checkbox" id="po-ac-added-var"> VAR</label><label class="po-chk"><input type="checkbox" id="po-ac-added-pf"> pf</label></td></tr>
           <tr><td style="color:var(--text-secondary);padding:.22rem 0;vertical-align:middle">Net Change</td><td><label class="po-chk"><input type="checkbox" id="po-ac-nc-a"> A</label><label class="po-chk"><input type="checkbox" id="po-ac-nc-va"> VA</label><label class="po-chk"><input type="checkbox" id="po-ac-nc-w"> W</label><label class="po-chk"><input type="checkbox" id="po-ac-nc-var"> VAR</label><label class="po-chk"><input type="checkbox" id="po-ac-nc-pf"> pf</label></td></tr>
           <tr><td style="color:var(--text-secondary);padding:.22rem 0;vertical-align:middle">New Load</td><td><label class="po-chk"><input type="checkbox" id="po-ac-newload-a"> A</label><label class="po-chk"><input type="checkbox" id="po-ac-newload-va"> VA</label><label class="po-chk"><input type="checkbox" id="po-ac-newload-w"> W</label><label class="po-chk"><input type="checkbox" id="po-ac-newload-var"> VAR</label><label class="po-chk"><input type="checkbox" id="po-ac-newload-pf"> pf</label></td></tr>
           <tr><td style="color:var(--text-secondary);padding:.22rem 0;vertical-align:middle">Reserve</td><td><label class="po-chk"><input type="checkbox" id="po-ac-rem-a"> A</label><label class="po-chk"><input type="checkbox" id="po-ac-rem-va"> VA</label><label class="po-chk"><input type="checkbox" id="po-ac-rem-w"> W</label><label class="po-chk"><input type="checkbox" id="po-ac-rem-var"> VAR</label><label class="po-chk"><input type="checkbox" id="po-ac-rem-pf"> pf</label></td></tr>
@@ -1777,7 +1772,6 @@ the items, values, row notes and references taken when you turn tracking on — 
           <tr class="po-colselect-row"><td style="width:145px;color:var(--text-secondary);padding:.22rem 0;vertical-align:middle;font-style:italic">Select All</td><td><label class="po-chk"><input type="checkbox" id="po-dc-col-a"> A</label><label class="po-chk"><input type="checkbox" id="po-dc-col-w"> W</label></td></tr>
           <tr><td style="width:145px;color:var(--text-secondary);padding:.22rem 0;vertical-align:middle">Capacity</td><td><label class="po-chk"><input type="checkbox" id="po-dc-cap-a"> A</label><label class="po-chk"><input type="checkbox" id="po-dc-cap-w"> W</label></td></tr>
           <tr><td style="color:var(--text-secondary);padding:.22rem 0;vertical-align:middle">Existing Load</td><td><label class="po-chk"><input type="checkbox" id="po-dc-exload-a"> A</label><label class="po-chk"><input type="checkbox" id="po-dc-exload-w"> W</label></td></tr>
-          <tr><td style="color:var(--text-secondary);padding:.22rem 0;vertical-align:middle">Installed (Removed)</td><td><label class="po-chk"><input type="checkbox" id="po-dc-added-a"> A</label><label class="po-chk"><input type="checkbox" id="po-dc-added-w"> W</label></td></tr>
           <tr><td style="color:var(--text-secondary);padding:.22rem 0;vertical-align:middle">Net Change</td><td><label class="po-chk"><input type="checkbox" id="po-dc-nc-a"> A</label><label class="po-chk"><input type="checkbox" id="po-dc-nc-w"> W</label></td></tr>
           <tr><td style="color:var(--text-secondary);padding:.22rem 0;vertical-align:middle">New Load</td><td><label class="po-chk"><input type="checkbox" id="po-dc-newload-a"> A</label><label class="po-chk"><input type="checkbox" id="po-dc-newload-w"> W</label></td></tr>
           <tr><td style="color:var(--text-secondary);padding:.22rem 0;vertical-align:middle">Reserve</td><td><label class="po-chk"><input type="checkbox" id="po-dc-rem-a"> A</label><label class="po-chk"><input type="checkbox" id="po-dc-rem-w"> W</label></td></tr>
@@ -3835,7 +3829,7 @@ const LS='wattsup_v1';
 // still open older files. PATCH: fixes only. This constant is the one place the version lives —
 // bump it (and CHANGELOG.md) for every release; see RELEASING.md. Revision NN numbers remain the
 // internal development history; CHANGELOG.md maps each release to them.
-const APP_VERSION='0.9.24';
+const APP_VERSION='0.9.25';
 const APP_RELEASE_DATE='2026-11-30';
 const VERSION_RE=/^(\d{1,4})\.(\d{1,4})\.(\d{1,4})(?:-[0-9A-Za-z.-]{1,20})?$/;
 // -1/0/1 comparing the numeric MAJOR.MINOR.PATCH parts (a pre-release suffix is ignored); null if
@@ -4664,8 +4658,8 @@ function renderLoadAnalysisDetail() {
   // Revision 83 follow-up (0.9.5): the horizontal detail has no "Installed (Removed)" column group — a Load's
   // value shows under the Net Change columns instead (buildRptRow's loadsInNc), so a removed load is a
   // negative change just like any other.
-  const acCols=activeCols(AC_GROUPS,cfg.ac).filter(c=>c.group!=='added');
-  const dcCols=activeCols(DC_GROUPS,cfg.dc).filter(c=>c.group!=='added');
+  const acCols=activeCols(AC_GROUPS,cfg.ac);
+  const dcCols=activeCols(DC_GROUPS,cfg.dc);
 
   // Local note/reference numbering, restarted and assigned in this report's own top-to-bottom
   // presentation order (rather than numbering in full-tree order).
@@ -5022,14 +5016,14 @@ function renderLoadAnalysisDetailAlt() {
       }).join('');
     }).join('');
   }
-  // Non-load children use Net Change values; Load children use Load values — applied uniformly
+  // Non-load children use Net Change values; Load children use Load values (both in the units ticked for Net Change) — applied uniformly
   // regardless of the child's own status. Only the child's own parent's column group is filled.
-  function childRowCells(kids,memberCount,cols,ncSet,addedSet) {
+  function childRowCells(kids,memberCount,cols,ncSet) {
     let html='';
     for (let m=0;m<memberCount;m++) {
       const kid=kids.find(x=>x.memberIdx===m);
       if (!kid) { html+=blankCells(cols); continue; }
-      const k=kid.node, isLd=isLoad(k.type), activeSet=isLd?addedSet:ncSet;
+      const k=kid.node, isLd=isLoad(k.type), activeSet=ncSet;
       html+=cols.map((col,i)=>{
         if (!activeSet.has(col.k)) return `<td class="rpt-num${i===0?' rpt-grp-first':''}"></td>`;
         let val,isNeg=false;
@@ -5045,7 +5039,7 @@ function renderLoadAnalysisDetailAlt() {
   // section uses the column widths of that widest layout, so a table with fewer siblings (even just one)
   // lines up column for column with the first siblings of the wider ones and is simply narrower.
   function tableHtml(t,cols,cfgSide,maxMembers) {
-    const ncSet=activeKeySet('nc',cfgSide), addedSet=activeKeySet('added',cfgSide);
+    const ncSet=activeKeySet('nc',cfgSide);
     const sets={cap:activeKeySet('cap',cfgSide),exload:activeKeySet('exload',cfgSide),nc:ncSet,newload:activeKeySet('newload',cfgSide),rem:activeKeySet('rem',cfgSide)};
     const nm=t.members.length, ncols=2+(hasAnyAnnot?1:0)+nm*cols.length;
     // Column widths (as % of the report width): label / rating / notes, the rest shared equally by every
@@ -5091,7 +5085,7 @@ function renderLoadAnalysisDetailAlt() {
       const kDesc=esc((shared?(k.description||'unnamed'):dispName(k))+(k.refDes?` [${k.refDes}]`:'')+modifierSuffix);
       const kWrap0=k.status==='removed'?`<em>${kDesc}</em>`:k.status==='new'?`<strong>${kDesc}</strong>`:kDesc;
       const kWrap=(chgOn()&&r.kids.some(x=>chgItem(x.node)))?`<span class="rpt-chg" title="${esc(chgItemTip(k))}">${kWrap0}</span>`:kWrap0;
-      return `<tr${w?` class="rpt-${w}"`:''} style="font-size:${childFs}"><td style="padding-left:31px">${kWrap}</td>${cbCellHtml(k)}${annotCellHtml(r.marker,r.markerChg)}${childRowCells(r.kids,nm,cols,ncSet,addedSet)}</tr>`;
+      return `<tr${w?` class="rpt-${w}"`:''} style="font-size:${childFs}"><td style="padding-left:31px">${kWrap}</td>${cbCellHtml(k)}${annotCellHtml(r.marker,r.markerChg)}${childRowCells(r.kids,nm,cols,ncSet)}</tr>`;
     }).join('');
     const notesHtml=t.notes.length?`<ol class="rpt-detail-notes">${t.notes.map(({num,text,chg})=>`<li value="${num}">${chgHtml(text,chg)}</li>`).join('')}</ol>`:'';
     return `<div class="rpt-detail-block">${pathHtml}<table class="rpt-table" style="width:${tablePct}%">${colgroup}${thead}<tbody>${body}</tbody></table>${notesHtml}</div>`;
@@ -9093,7 +9087,6 @@ const AC_ALL_KEYS=[{k:'a',l:'A'},{k:'va',l:'VA'},{k:'w',l:'W'},{k:'var',l:'VAR'}
 const AC_GROUPS=[
   {id:'cap',    label:'Capacity',          keys:AC_ALL_KEYS},
   {id:'exload', label:'Existing Load',     keys:AC_ALL_KEYS},
-  {id:'added',  label:'Installed (Removed)',keys:AC_ALL_KEYS},
   {id:'nc',     label:'Net Change',        keys:AC_ALL_KEYS},
   {id:'newload',label:'New Load',          keys:AC_ALL_KEYS},
   {id:'rem',    label:'Reserve',           keys:AC_ALL_KEYS},
@@ -9101,7 +9094,6 @@ const AC_GROUPS=[
 const DC_GROUPS=[
   {id:'cap',    label:'Capacity',          keys:[{k:'a',l:'A'},{k:'w',l:'W'}]},
   {id:'exload', label:'Existing Load',     keys:[{k:'a',l:'A'},{k:'w',l:'W'}]},
-  {id:'added',  label:'Installed (Removed)',keys:[{k:'a',l:'A'},{k:'w',l:'W'}]},
   {id:'nc',     label:'Net Change',        keys:[{k:'a',l:'A'},{k:'w',l:'W'}]},
   {id:'newload',label:'New Load',          keys:[{k:'a',l:'A'},{k:'w',l:'W'}]},
   {id:'rem',    label:'Reserve',           keys:[{k:'a',l:'A'},{k:'w',l:'W'}]},
@@ -9331,8 +9323,8 @@ function buildPrintR10(){
   const acFirst=state.nodes[state.rootIds[0]]?.acDc==='ac';
   // Version 0.9.24: as in the Load Analysis Detail, there is no "Installed (Removed)" group - an installed or removed
   // load's value shows under Net Change (buildRptRow's loadsInNc), a removed one in parentheses.
-  const acCols=activeCols(AC_GROUPS,cfg.ac).filter(c=>c.group!=='added');
-  const dcCols=activeCols(DC_GROUPS,cfg.dc).filter(c=>c.group!=='added');
+  const acCols=activeCols(AC_GROUPS,cfg.ac);
+  const dcCols=activeCols(DC_GROUPS,cfg.dc);
   const vLbl=(acDc)=>{const n=state.nodes[state.rootIds.find(id=>state.nodes[id]?.acDc===acDc)]??Object.values(state.nodes).find(n=>n.acDc===acDc&&n.voltage!=null);return n?.voltage!=null?`${n.voltage} V${acDc==='ac'?'AC':'DC'}`:null;};
 
   // Version 0.9.23: notes are numbered in the order they appear and listed after their own group.
@@ -9824,8 +9816,8 @@ function pctW(dxa,totalDxa){ return Math.round(dxa/totalDxa*5000); }
 function buildTablesContent(){
   const cfg=reportCfg||defaultPrintCfg();
   // Version 0.9.24: no "Installed (Removed)" group - load values show under Net Change (loadsInNc below), as in the Print Report.
-  const acCols=activeCols(AC_GROUPS,cfg.ac).filter(c=>c.group!=='added');
-  const dcCols=activeCols(DC_GROUPS,cfg.dc).filter(c=>c.group!=='added');
+  const acCols=activeCols(AC_GROUPS,cfg.ac);
+  const dcCols=activeCols(DC_GROUPS,cfg.dc);
   const annotator=makeAnnotator();
   const hasAnnot=Object.values(state.nodes).some(n=>annotator.hasText(n.rowNotes,n.rowRefs));
   // Revision 72 Follow-Up: sized against Letter portrait (12240 wide, standard 1" margins -> 9360
@@ -10033,8 +10025,8 @@ function buildLadWordBlock(n,cols,cfg,annotator,colOpts){
 function buildLadHorizontalWordContent(){
   const cfg=reportCfg||defaultPrintCfg();
   // Revision 83 follow-up (0.9.5): no "Installed (Removed)" group here; Load values show under Net Change.
-  const acCols=activeCols(AC_GROUPS,cfg.ac).filter(c=>c.group!=='added');
-  const dcCols=activeCols(DC_GROUPS,cfg.dc).filter(c=>c.group!=='added');
+  const acCols=activeCols(AC_GROUPS,cfg.ac);
+  const dcCols=activeCols(DC_GROUPS,cfg.dc);
   const annotator=makeAnnotator();
   const hasAnyAnnot=Object.values(state.nodes).some(n=>annotator.hasText(n.rowNotes,n.rowRefs));
 
@@ -10124,7 +10116,7 @@ function buildLadSiblingWordTable(t,cols,cfgSide,hasAnnot,maxMembers){
   const totalCols=2+(hasAnnot?1:0)+nm*nc;
   const totalW=labelW+cbW+(hasAnnot?notesW:0)+numW*nm*nc;
   const sets={cap:ladAltActiveKeySet('cap',cfgSide),exload:ladAltActiveKeySet('exload',cfgSide),nc:ladAltActiveKeySet('nc',cfgSide),
-    newload:ladAltActiveKeySet('newload',cfgSide),rem:ladAltActiveKeySet('rem',cfgSide),added:ladAltActiveKeySet('added',cfgSide)};
+    newload:ladAltActiveKeySet('newload',cfgSide),rem:ladAltActiveKeySet('rem',cfgSide)};
   const kp=(inner)=>wp(inner,{before:0,after:0,keepNext:true});
 
   // ── header: two rows — sibling labels over their value columns, then the unit labels repeated
@@ -10189,7 +10181,7 @@ function buildLadSiblingWordTable(t,cols,cfgSide,hasAnnot,maxMembers){
     for(let m=0;m<nm;m++){
       const kid=r.kids.find(x=>x.memberIdx===m);
       if(!kid){ cells+=blanks(); continue; }
-      const kk=kid.node, isLd=isLoad(kk.type), set=isLd?sets.added:sets.nc;
+      const kk=kid.node, isLd=isLoad(kk.type), set=sets.nc;
       cells+=cols.map((c,i)=>{
         if(!set.has(c.k)) return blank(i===0);
         let val,isNeg=false;
@@ -10848,13 +10840,11 @@ function openPrintOpts(){
   const chk=(id,v)=>{const el=document.getElementById(id);if(el)el.checked=!!v;};
   chk('po-ac-cap-a',c.ac.cap.a);chk('po-ac-cap-va',c.ac.cap.va);chk('po-ac-cap-w',c.ac.cap.w);chk('po-ac-cap-var',c.ac.cap.var);chk('po-ac-cap-pf',c.ac.cap.pf);
   chk('po-ac-exload-a',c.ac.exload.a);chk('po-ac-exload-va',c.ac.exload.va);chk('po-ac-exload-w',c.ac.exload.w);chk('po-ac-exload-var',c.ac.exload.var);chk('po-ac-exload-pf',c.ac.exload.pf);
-  chk('po-ac-added-a',c.ac.added.a);chk('po-ac-added-va',c.ac.added.va);chk('po-ac-added-w',c.ac.added.w);chk('po-ac-added-var',c.ac.added.var);chk('po-ac-added-pf',c.ac.added.pf);
   chk('po-ac-nc-a',c.ac.nc.a);chk('po-ac-nc-va',c.ac.nc.va);chk('po-ac-nc-w',c.ac.nc.w);chk('po-ac-nc-var',c.ac.nc.var);chk('po-ac-nc-pf',c.ac.nc.pf);
   chk('po-ac-newload-a',c.ac.newload.a);chk('po-ac-newload-va',c.ac.newload.va);chk('po-ac-newload-w',c.ac.newload.w);chk('po-ac-newload-var',c.ac.newload.var);chk('po-ac-newload-pf',c.ac.newload.pf);
   chk('po-ac-rem-a',c.ac.rem.a);chk('po-ac-rem-va',c.ac.rem.va);chk('po-ac-rem-w',c.ac.rem.w);chk('po-ac-rem-var',c.ac.rem.var);chk('po-ac-rem-pf',c.ac.rem.pf);
   chk('po-dc-cap-a',c.dc.cap.a);chk('po-dc-cap-w',c.dc.cap.w);
   chk('po-dc-exload-a',c.dc.exload.a);chk('po-dc-exload-w',c.dc.exload.w);
-  chk('po-dc-added-a',c.dc.added.a);chk('po-dc-added-w',c.dc.added.w);
   chk('po-dc-nc-a',c.dc.nc.a);chk('po-dc-nc-w',c.dc.nc.w);
   chk('po-dc-newload-a',c.dc.newload.a);chk('po-dc-newload-w',c.dc.newload.w);
   chk('po-dc-rem-a',c.dc.rem.a);chk('po-dc-rem-w',c.dc.rem.w);
@@ -10881,16 +10871,17 @@ function applyPrintOpts(){
   const get=(id)=>{const el=document.getElementById(id);return el?el.checked:false;};
   c.ac.cap.a=get('po-ac-cap-a');c.ac.cap.va=get('po-ac-cap-va');c.ac.cap.w=get('po-ac-cap-w');c.ac.cap.var=get('po-ac-cap-var');c.ac.cap.pf=get('po-ac-cap-pf');
   c.ac.exload.a=get('po-ac-exload-a');c.ac.exload.va=get('po-ac-exload-va');c.ac.exload.w=get('po-ac-exload-w');c.ac.exload.var=get('po-ac-exload-var');c.ac.exload.pf=get('po-ac-exload-pf');
-  c.ac.added.a=get('po-ac-added-a');c.ac.added.va=get('po-ac-added-va');c.ac.added.w=get('po-ac-added-w');c.ac.added.var=get('po-ac-added-var');c.ac.added.pf=get('po-ac-added-pf');
   c.ac.nc.a=get('po-ac-nc-a');c.ac.nc.va=get('po-ac-nc-va');c.ac.nc.w=get('po-ac-nc-w');c.ac.nc.var=get('po-ac-nc-var');c.ac.nc.pf=get('po-ac-nc-pf');
   c.ac.newload.a=get('po-ac-newload-a');c.ac.newload.va=get('po-ac-newload-va');c.ac.newload.w=get('po-ac-newload-w');c.ac.newload.var=get('po-ac-newload-var');c.ac.newload.pf=get('po-ac-newload-pf');
   c.ac.rem.a=get('po-ac-rem-a');c.ac.rem.va=get('po-ac-rem-va');c.ac.rem.w=get('po-ac-rem-w');c.ac.rem.var=get('po-ac-rem-var');c.ac.rem.pf=get('po-ac-rem-pf');
   c.dc.cap.a=get('po-dc-cap-a');c.dc.cap.w=get('po-dc-cap-w');
   c.dc.exload.a=get('po-dc-exload-a');c.dc.exload.w=get('po-dc-exload-w');
-  c.dc.added.a=get('po-dc-added-a');c.dc.added.w=get('po-dc-added-w');
   c.dc.nc.a=get('po-dc-nc-a');c.dc.nc.w=get('po-dc-nc-w');
   c.dc.newload.a=get('po-dc-newload-a');c.dc.newload.w=get('po-dc-newload-w');
   c.dc.rem.a=get('po-dc-rem-a');c.dc.rem.w=get('po-dc-rem-w');
+  // Version 0.9.25: there is no Installed (Removed) choice any more (those values show under Net Change). The stored
+  // settings keep an `added` entry, mirroring Net Change, so that earlier copies of Watts Up can still open the file.
+  c.ac.added={...c.ac.nc}; c.dc.added={...c.dc.nc};
   c.convInNcOnly=get('po-conv-nc-only');
   { const sel=document.getElementById('po-lad-siblings'); c.ladSiblings=(sel&&/^[1-4]$/.test(sel.value))?+sel.value:'auto'; }
   c.ladTruSiblings=get('po-lad-tru-sib'); c.ladRootSiblings=get('po-lad-root-sib');
@@ -10905,11 +10896,11 @@ function applyPrintOpts(){
   });
 }
 // Report presets (version 0.9.5): the AC columns plus the VA calculation. "VA" is the default for new projects.
-const PO_GROUP_IDS=['cap','exload','added','nc','newload','rem'];
+const PO_GROUP_IDS=['cap','exload','nc','newload','rem'];
 const PO_AC_KEYS=['a','va','w','var','pf'];
 const PO_PRESETS={
-  va:    {method:'algebraic',ac:{cap:['va'],exload:['va'],added:['va'],nc:['va'],newload:['va'],rem:['va']}},
-  vector:{method:'vector',ac:{cap:['va'],exload:['va','w','var','pf'],added:['w','var'],nc:['w','var'],newload:['va','w','var','pf'],rem:['va']}}
+  va:    {method:'algebraic',ac:{cap:['va'],exload:['va'],nc:['va'],newload:['va'],rem:['va']}},
+  vector:{method:'vector',ac:{cap:['va'],exload:['va','w','var','pf'],nc:['w','var'],newload:['va','w','var','pf'],rem:['va']}}
 };
 function poApplyPreset(name) {
   const sp=PO_PRESETS[name]; if (!sp) return;
@@ -11077,7 +11068,7 @@ function initEvents() {
       });
     });
   }
-  const PO_ROW_GROUPS=['cap','exload','added','nc','newload','rem'];
+  const PO_ROW_GROUPS=['cap','exload','nc','newload','rem'];
   wireColumnSelectAll('ac',PO_ROW_GROUPS,['a','va','w','var','pf']);
   wireColumnSelectAll('dc',PO_ROW_GROUPS,['a','w']);
   document.getElementById('btn-expand-all').addEventListener('click',()=>{

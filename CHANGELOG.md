@@ -9,10 +9,15 @@ Changes that matter to people using the program, newest first. Version numbers a
 The "Revision NN" numbers are the internal development history (see `watts-up-unified-requirements.md`);
 each release below lists the revisions it contains. How to publish a release is in `RELEASING.md`.
 
+## 0.9.25 — 2026-11-30 (testing build)
+
+- Report Settings no longer has the **Installed (Removed)** tick boxes. Installed and removed load values are shown in the units ticked for **Net Change** in every report, including the vertical Load Analysis Detail, which still used the removed boxes.
+- With the VA or Vector preset, or the default settings, reports look the same as before. A custom setting that ticked different units for the two now follows Net Change.
+
 ## 0.9.24 — 2026-11-30 (testing build)
 
 - In the **Print Report** and the Word summary tables (`wu-tables`, `wu-tables-pcm`), the "Installed (Removed)" column group is merged into **Net Change**, as in the horizontal Load Analysis Detail: an installed load's value shows under Net Change, a removed one in parentheses.
-- The units shown for those loads are the ones ticked for Net Change in Report Settings. The Installed (Removed) tick boxes no longer affect any report.
+- The units shown for those loads are the ones ticked for Net Change in Report Settings.
 - The browser's Load Analysis Summary and the Existing / Removed and Installed grids keep their load columns.
 
 ## 0.9.23 — 2026-11-30 (testing build)

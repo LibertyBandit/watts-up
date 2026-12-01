@@ -6261,9 +6261,20 @@ Word: `wxStepRule`, a `rule` option on `wxTc`, and `rule` per chunk in `assemble
 **Request.** In the Print Report and `wu-tables` / `wu-tables-pcm`, merge the "Installed (Removed)" column group into "Net Change", as in the horizontal detail tables. The grids and the browser's Load Analysis Summary keep their load columns.
 
 **Implementation.** Both drop the `added` columns and pass `loadsInNc` to the shared row builders (`buildRptRow`, `buildWordDataRow`), as the horizontal detail does; `buildWordSectionTables` now passes `loadsInNc` on to its rows.
-Since no report has the `added` group any more, its Report Settings ticks have no effect (the controls are still there). The VA and Vector presets and the defaults tick the same units for both groups.
+No report has the `added` column group any more, but the vertical detail still used its Report Settings ticks to choose the units of load rows (see §103). The VA and Vector presets and the defaults tick the same units for both groups.
 
 **Verified** in the browser pane (Print Report and Word XML: installed value, removed value in parentheses, AC and DC) and in a generated report read through Word; both regression loops pass.
+
+## 103. Version 0.9.25 — Installed (Removed) Tick Boxes Removed
+
+**Request.** Remove the Installed (Removed) tick boxes from Report Settings.
+
+**Finding.** They still had one use: the vertical Load Analysis Detail (screen, print, Word) showed Load rows in the units ticked there. Those rows now use the Net Change ticks, like the other reports.
+
+**Implementation.** The two dialog rows and the code that filled and read them are gone; `added` is no longer a column group (`AC_GROUPS`, `DC_GROUPS`), a preset group or a Select All group. The stored report settings keep an `added` entry that mirrors `nc` (set in `applyPrintOpts`, present in `defaultPrintCfg`),
+because earlier copies of the program read it when opening a project. A stored `added` that differs from `nc` is now ignored.
+
+**Verified** in the browser pane: the dialog rows are gone, preset detection and Select All work, vertical detail load rows follow Net Change on screen and in Word with a stored setting where the two differed; both regression loops pass.
 
 ## Appendix A: Future Enhancements
 

@@ -160,8 +160,8 @@ is treated as unstamped; the guide page contains no script element and no unrepl
 
 ## 9. How IT can verify the copy
 
-- **SHA-256 of the reviewed file (`watts-up.html`, version 0.9.24, 791167 bytes):**
-  `ed03e77e266f8070a003a45e60a2e784e046972f5374f64aabd62fd9dde0c24f`
+- **SHA-256 of the reviewed file (`watts-up.html`, version 0.9.25, 789504 bytes):**
+  `f7ffa43f7d0fc48e8297dbda74be4d005980f4d726d5c77725af7faccbfcb68f`
   (PowerShell: `Get-FileHash watts-up.html -Algorithm SHA256`). A different value means the file has changed since
   this assessment — a newer release, a modified copy, or a copy whose line endings were converted (for example by
   a source-control checkout on Windows). Ask the owner for the hash of the exact release being deployed.
