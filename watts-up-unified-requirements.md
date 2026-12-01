@@ -6256,6 +6256,15 @@ Word: `wxStepRule`, a `rule` option on `wxTc`, and `rule` per chunk in `assemble
 
 **Verified** in the browser pane with a project that has an AC inverter output behind a DC bus; the Print Report printed to PDF with Edge (groups kept whole, header repeated); a generated report opened in Word (headings, line widths, "Keep with next" off on the blank rows between groups). Both regression loops pass.
 
+## 102. Version 0.9.24 — Installed (Removed) Merged into Net Change in the Print Report and Word Summary Tables
+
+**Request.** In the Print Report and `wu-tables` / `wu-tables-pcm`, merge the "Installed (Removed)" column group into "Net Change", as in the horizontal detail tables. The grids and the browser's Load Analysis Summary keep their load columns.
+
+**Implementation.** Both drop the `added` columns and pass `loadsInNc` to the shared row builders (`buildRptRow`, `buildWordDataRow`), as the horizontal detail does; `buildWordSectionTables` now passes `loadsInNc` on to its rows.
+Since no report has the `added` group any more, its Report Settings ticks have no effect (the controls are still there). The VA and Vector presets and the defaults tick the same units for both groups.
+
+**Verified** in the browser pane (Print Report and Word XML: installed value, removed value in parentheses, AC and DC) and in a generated report read through Word; both regression loops pass.
+
 ## Appendix A: Future Enhancements
 
 - Three-phase AC circuit support — see §74–§78 (TRU phase-mates, whole-group sharing, vertical report

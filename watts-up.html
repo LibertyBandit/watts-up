@@ -1439,6 +1439,10 @@ the <strong>Word report</strong>, and they are saved with the project.</p>
 <td>The same for DC: A and W.</td>
 </tr>
 <tr>
+<td><em>Installed (Removed) ticks</em></td>
+<td>No report now has an Installed (Removed) column group: installed and removed loads show under Net Change, in the units ticked for <strong>Net Change</strong>.</td>
+</tr>
+<tr>
 <td><strong>Show conversion input (IN) side with Net Change only</strong></td>
 <td>By default a converter's input side shows values only under Net Change. Untick to show all columns.</td>
 </tr>
@@ -1485,7 +1489,8 @@ connects the program to that Word file (§7).</p>
 <p><strong>Print Report</strong> builds a formatted report using the current Settings and opens the browser's print dialog, from which
 you can print or choose "Save as PDF".</p>
 <p>The tables are headed by voltage (for example <strong>115 VAC Analysis</strong> and <strong>28 VDC Analysis</strong>) and are arranged in groups, the same
-way as in the Word report (<code>wu-tables</code>):</p>
+way as in the Word report (<code>wu-tables</code>). As in the horizontal Load Analysis Detail, they have no "Installed (Removed)" column
+group: an installed or removed load's value is shown under <strong>Net Change</strong> (a removed load in parentheses). The tables are arranged so:</p>
 <ul>
 <li>The Aircraft Total splits at the items immediately under it: the first group is the total with the first of those items and
   everything below it, and each following one starts a group. Another top-level item, such as an inverter's AC output or a TRU's
@@ -3830,7 +3835,7 @@ const LS='wattsup_v1';
 // still open older files. PATCH: fixes only. This constant is the one place the version lives —
 // bump it (and CHANGELOG.md) for every release; see RELEASING.md. Revision NN numbers remain the
 // internal development history; CHANGELOG.md maps each release to them.
-const APP_VERSION='0.9.23';
+const APP_VERSION='0.9.24';
 const APP_RELEASE_DATE='2026-11-30';
 const VERSION_RE=/^(\d{1,4})\.(\d{1,4})\.(\d{1,4})(?:-[0-9A-Za-z.-]{1,20})?$/;
 // -1/0/1 comparing the numeric MAJOR.MINOR.PATCH parts (a pre-release suffix is ignored); null if
@@ -9305,7 +9310,7 @@ function buildSectionRows(acDc,cols,cfg,annotator,hasAnnot){
         if(n.status==='removed'&&!emRem.has(pid)){emRem.add(pid);rows.push(`<tr class="rpt-lbl-removed"><td colspan="${ncols}" style="padding-left:${depth*14}px">Removed</td></tr>`);nowInRem=true;}
         else if(n.status==='new'&&!emAdd.has(pid)){emAdd.add(pid);rows.push(`<tr class="rpt-lbl-added"><td colspan="${ncols}" style="padding-left:${depth*14}px">Installed</td></tr>`);nowInAdd=true;}
       }
-      rows.push(buildRptRow(n,depth,cols,cfg,topBorder,hasAnnot?am:null));
+      rows.push(buildRptRow(n,depth,cols,cfg,topBorder,hasAnnot?am:null,true));
       const kids=kidsOverride||childrenOf[id]||[];
       kids.forEach((cid,i)=>{const tb=i===0&&hasNC(n)&&hasNC(nodes[cid]);visit(cid,depth+1,nowInRem,nowInAdd,tb);});
     }
@@ -9324,8 +9329,10 @@ function buildPrintR10(){
   if(!reportCfg)reportCfg=defaultPrintCfg();
   const cfg=reportCfg;const m=state.meta;
   const acFirst=state.nodes[state.rootIds[0]]?.acDc==='ac';
-  const acCols=activeCols(AC_GROUPS,cfg.ac);
-  const dcCols=activeCols(DC_GROUPS,cfg.dc);
+  // Version 0.9.24: as in the Load Analysis Detail, there is no "Installed (Removed)" group - an installed or removed
+  // load's value shows under Net Change (buildRptRow's loadsInNc), a removed one in parentheses.
+  const acCols=activeCols(AC_GROUPS,cfg.ac).filter(c=>c.group!=='added');
+  const dcCols=activeCols(DC_GROUPS,cfg.dc).filter(c=>c.group!=='added');
   const vLbl=(acDc)=>{const n=state.nodes[state.rootIds.find(id=>state.nodes[id]?.acDc===acDc)]??Object.values(state.nodes).find(n=>n.acDc===acDc&&n.voltage!=null);return n?.voltage!=null?`${n.voltage} V${acDc==='ac'?'AC':'DC'}`:null;};
 
   // Version 0.9.23: notes are numbered in the order they appear and listed after their own group.
@@ -9606,7 +9613,7 @@ function assembleSplitTable(tblOpen,headerXml,chunks,totalW,totalCols){
 // directly, shared across every group, so footnote numbers stay sequential across the whole
 // section — the same pattern buildLadWordBlock/buildLadAltWordBlock already use for their own
 // per-block notes.
-function buildWordSectionTables(acDc,cols,cfg,annotator,{descW,ratingW,notesW,colWidths,hasAnnot}){
+function buildWordSectionTables(acDc,cols,cfg,annotator,{descW,ratingW,notesW,colWidths,hasAnnot,loadsInNc}){
   const nodes=state.nodes;
   const secSet=new Set(Object.keys(nodes).filter(id=>nodes[id]?.acDc===acDc));
   const childrenOf={};
@@ -9619,7 +9626,7 @@ function buildWordSectionTables(acDc,cols,cfg,annotator,{descW,ratingW,notesW,co
   const hasNC=n=>!!(n?._netChange&&(n.acDc==='ac'?Math.abs(n._netChange.va||0)>0.0005:Math.abs(n._netChange.a||0)>0.0005));
   const totalCols=2+(hasAnnot?1:0)+cols.length;
   const totalW=descW+ratingW+(hasAnnot?notesW:0)+colWidths.reduce((a,b)=>a+b,0);
-  const colOpts={descW,ratingW,notesW,colWidths,hasAnnot};
+  const colOpts={descW,ratingW,notesW,colWidths,hasAnnot,loadsInNc};
 
   const chunks=splitAnalysisGroups(secRoots,childrenOf).map(({startId,startDepth,childOverride})=>{
     const emRem=new Set(),emAdd=new Set();
@@ -9816,8 +9823,9 @@ function pctW(dxa,totalDxa){ return Math.round(dxa/totalDxa*5000); }
 // Analysis Detail builders already handle their own per-block notes).
 function buildTablesContent(){
   const cfg=reportCfg||defaultPrintCfg();
-  const acCols=activeCols(AC_GROUPS,cfg.ac);
-  const dcCols=activeCols(DC_GROUPS,cfg.dc);
+  // Version 0.9.24: no "Installed (Removed)" group - load values show under Net Change (loadsInNc below), as in the Print Report.
+  const acCols=activeCols(AC_GROUPS,cfg.ac).filter(c=>c.group!=='added');
+  const dcCols=activeCols(DC_GROUPS,cfg.dc).filter(c=>c.group!=='added');
   const annotator=makeAnnotator();
   const hasAnnot=Object.values(state.nodes).some(n=>annotator.hasText(n.rowNotes,n.rowRefs));
   // Revision 72 Follow-Up: sized against Letter portrait (12240 wide, standard 1" margins -> 9360
@@ -9827,8 +9835,8 @@ function buildTablesContent(){
   const HSZ=7.5;
   const acLayout=layoutReportWidths(AC_GROUPS,acCols,TOTAL_W,DESC_W,RATING_W,hasAnnot?NOTES_W:0,HSZ);
   const dcLayout=layoutReportWidths(DC_GROUPS,dcCols,TOTAL_W,DESC_W,RATING_W,hasAnnot?NOTES_W:0,HSZ);
-  const acOpts={descW:pctW(acLayout.descW,TOTAL_W),ratingW:pctW(acLayout.ratingW,TOTAL_W),notesW:pctW(acLayout.notesW,TOTAL_W),colWidths:acLayout.colWidths.map(w=>pctW(w,TOTAL_W)),hasAnnot};
-  const dcOpts={descW:pctW(dcLayout.descW,TOTAL_W),ratingW:pctW(dcLayout.ratingW,TOTAL_W),notesW:pctW(dcLayout.notesW,TOTAL_W),colWidths:dcLayout.colWidths.map(w=>pctW(w,TOTAL_W)),hasAnnot};
+  const acOpts={descW:pctW(acLayout.descW,TOTAL_W),ratingW:pctW(acLayout.ratingW,TOTAL_W),notesW:pctW(acLayout.notesW,TOTAL_W),colWidths:acLayout.colWidths.map(w=>pctW(w,TOTAL_W)),hasAnnot,loadsInNc:true};
+  const dcOpts={descW:pctW(dcLayout.descW,TOTAL_W),ratingW:pctW(dcLayout.ratingW,TOTAL_W),notesW:pctW(dcLayout.notesW,TOTAL_W),colWidths:dcLayout.colWidths.map(w=>pctW(w,TOTAL_W)),hasAnnot,loadsInNc:true};
   const acFirst=state.nodes[state.rootIds[0]]?.acDc==='ac';
   const vLbl=acDc=>{
     const n=state.nodes[state.rootIds.find(id=>state.nodes[id]?.acDc===acDc)]??

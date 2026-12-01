@@ -258,6 +258,7 @@ the **Word report**, and they are saved with the project.
 | **Report preset** | **VA** (the default for new projects): the AC reports show VA only and VA is summed algebraically. **Vector**: VA, W, VAR and pf, with vector sums (the earlier default). **Custom** appears when you change an AC column or the VA calculation by hand. DC columns are not part of the preset. |
 | **AC Summary — Columns to Include** | For each group (Capacity, Existing Load, Installed (Removed), Net Change, New Load, Reserve) tick the units to show: A, VA, W, VAR, pf. The **Select All** row toggles a whole unit column. |
 | **DC Summary — Columns to Include** | The same for DC: A and W. |
+| *Installed (Removed) ticks* | No report now has an Installed (Removed) column group: installed and removed loads show under Net Change, in the units ticked for **Net Change**. |
 | **Show conversion input (IN) side with Net Change only** | By default a converter's input side shows values only under Net Change. Untick to show all columns. |
 | **Vertical Load Analysis Detail — siblings per table** | How many sibling items are placed side by side in one table before continuing in another. *Auto* chooses 4 siblings for up to 3 value columns and 3 otherwise. A set of phases is never split. |
 | **…treat TRU outputs as siblings** | Show the DC outputs of several TRUs side by side in one table. |
@@ -288,7 +289,8 @@ connects the program to that Word file (§7).
 you can print or choose "Save as PDF".
 
 The tables are headed by voltage (for example **115 VAC Analysis** and **28 VDC Analysis**) and are arranged in groups, the same
-way as in the Word report (`wu-tables`):
+way as in the Word report (`wu-tables`). As in the horizontal Load Analysis Detail, they have no "Installed (Removed)" column
+group: an installed or removed load's value is shown under **Net Change** (a removed load in parentheses). The tables are arranged so:
 
 - The Aircraft Total splits at the items immediately under it: the first group is the total with the first of those items and
   everything below it, and each following one starts a group. Another top-level item, such as an inverter's AC output or a TRU's
